@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The base $\\ell$ is an integer with $\\ell>1$. The starting value $n$ is a positive integer divisible by $\\ell$.",
+      "id": "base-and-positive-multiple",
+      "lean_fragment": "  ∀ (base : ℕ), 1 < base → ∀ (n : ℕ), 0 < n → base ∣ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "copies of $\\ell$ needed to express $u$ using only addition, multiplication, and parentheses.",
+      "id": "expression-grammar-and-evaluation",
+      "lean_fragment": "inductive ZhangStabilityExpr where\n  | x : ZhangStabilityExpr\n  | add : ZhangStabilityExpr → ZhangStabilityExpr → ZhangStabilityExpr\n  | mul : ZhangStabilityExpr → ZhangStabilityExpr → ZhangStabilityExpr\n\ndef zhangStabilityLeaves : ZhangStabilityExpr → ℕ\n  | .x => 1\n  | .add left right => zhangStabilityLeaves left + zhangStabilityLeaves right\n  | .mul left right => zhangStabilityLeaves left + zhangStabilityLeaves right\n\ndef zhangStabilityValue (base : ℕ) : ZhangStabilityExpr → ℕ\n  | .x => base\n  | .add left right => zhangStabilityValue base left + zhangStabilityValue base right\n  | .mul left right => zhangStabilityValue base left * zhangStabilityValue base right",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Repeated addition of $\\ell$ represents every positive multiple of $\\ell$, so each minimum in the question is attained.",
+      "id": "attained-minimum",
+      "lean_fragment": "noncomputable def zhangStabilityComplexity (base n : ℕ) : ℕ :=\n  sInf {k | ∃ e : ZhangStabilityExpr,\n    zhangStabilityLeaves e = k ∧ zhangStabilityValue base e = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_\\ell=\\left\\{u\\in\\ell\\mathbb{Z}_{>0}\\mid\n\\lVert \\ell^m u\\rVert_\\ell=m+\\lVert u\\rVert_\\ell\n\\text{ for every }m\\in\\mathbb{Z}_{\\ge0}\\right\\}.\n$$",
+      "id": "all-later-exponents",
+      "lean_fragment": "def zhangStabilitySet (base : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ base ∣ n ∧ ∀ m : ℕ,\n    zhangStabilityComplexity base (base ^ m * n) = m + zhangStabilityComplexity base n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every positive multiple $n$ of $\\ell$ admit a nonnegative integer $m_0$ such that $\\ell^{m_0}n\\in A_\\ell$?",
+      "id": "eventual-entry",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (base : ℕ), 1 < base → ∀ (n : ℕ), 0 < n → base ∣ n →\n    ∃ m₀ : ℕ, base ^ m₀ * n ∈ zhangStabilitySet base",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c195890a8ac554181471ef59dece25dc115b81b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement makes the eventual-entry question precise. For each integer base greater than one and each positive multiple of that base, it asks for a point after which every further multiplication by the base increases the minimum number of copies by exactly one.",
+      "credit": "Pengcheng Zhang posed the question in the fourth section of The 2-Complexity of Even Positive Integers, published in Integers in 2024. The prior affirmative proof of the eventual-entry assertion is recorded in the pinned TrureTuring development.",
+      "motivation": "Multiplying by the base can always be done by adding one copy of it to a shortest expression as a factor. Sometimes a shorter expression for the product is possible. Zhang asks whether repeated multiplication eventually makes that one extra copy necessary at every step.",
+      "statement": "Let $\\ell>1$ be an integer. For a positive multiple $u$ of $\\ell$, let $\\lVert u\\rVert_\\ell$ be the least number of copies of $\\ell$ needed to express $u$ using only addition, multiplication, and parentheses. Define\n$$\nA_\\ell=\\left\\{u\\in\\ell\\mathbb{Z}_{>0}\\mid\n\\lVert \\ell^m u\\rVert_\\ell=m+\\lVert u\\rVert_\\ell\n\\text{ for every }m\\in\\mathbb{Z}_{\\ge0}\\right\\}.\n$$\n\nDoes every positive multiple $n$ of $\\ell$ admit a nonnegative integer $m_0$ such that $\\ell^{m_0}n\\in A_\\ell$?",
+      "title": "Zhang’s Question Three on eventual stability of integer-base complexity"
+    },
+    "zh": {
+      "contribution": "冻结题面把最终进入稳定集合这一问写成精确命题。对每个大于一的整数底数和它的每个正倍数，命题都要求存在一个起点，从此每再乘一次底数，最少需要的底数份数就恰好增加一。",
+      "credit": "Pengcheng Zhang 在 2024 年发表于 Integers 的《The 2-Complexity of Even Positive Integers》第四节提出这个问题。固定版本的 TrureTuring 形式化记录了对最终进入稳定集合这一断言的肯定证明。",
+      "motivation": "把底数作为一个新因子添到最短表达式中，就能得到乘积，因此每乘一次底数最多需要多用一份底数。有时乘积还有更短的写法。原题问，反复乘下去，是否终会从某一步起每次都恰好多用一份底数。",
+      "statement": "设 $\\ell>1$ 为整数。对 $\\ell$ 的正整数倍 $u$，记 $\\lVert u\\rVert_\\ell$ 为只用加法、乘法和括号表示 $u$ 所需的 $\\ell$ 的最少个数。定义\n$$\nA_\\ell=\\left\\{u\\in\\ell\\mathbb{Z}_{>0}\\mid\n\\lVert \\ell^m u\\rVert_\\ell=m+\\lVert u\\rVert_\\ell\n\\text{ 对每个 }m\\in\\mathbb{Z}_{\\ge0}\\right\\}.\n$$\n\n对 $\\ell$ 的每个正整数倍 $n$，是否都存在非负整数 $m_0$，使得 $\\ell^{m_0}n\\in A_\\ell$？",
+      "title": "张鹏程问题三中的整数基复杂度最终稳定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-054420-563E-ZhangBaseComplexityEventuallyStabilizes",
+  "review_scope": {
+    "boundary_cases": "The smallest allowed base is two. For any allowed base the least admissible starting multiple is the base itself. The entry exponent may be zero, and offset zero is the identity equality. Bases zero and one and starting input zero are excluded by the source guards. The paper uses a special convention for the number one elsewhere, outside the positive-multiple domain here.",
+    "correspondence": {
+      "conclusion": "For each admissible l and n, some natural m₀ gives l^m₀ * n ∈ A_l. At this entry point the equality uses the complexity of the entry value and applies to every subsequent natural offset.",
+      "correspondence": "Replacing each local leaf, addition node and multiplication node with the corresponding upstream constructor gives a structural bijection. Induction preserves value and leaf count, so corresponding attainable sets and natural infima agree. The stable-set clauses and universal-universal-existential binder order then agree with upstream A and claim. The pinned file declares result : claim.",
+      "definitions": "The syntax has a base leaf and binary addition and multiplication. The value recursion applies ordinary natural arithmetic and the leaf recursion counts all occurrences. The complexity is the least attainable leaf count. The stable set consists of positive base multiples satisfying the stated growth equality for every natural offset.",
+      "hypotheses": "The integer base l satisfies l > 1. Each starting n is positive and divisible by l. These are exactly the guards on the natural-number parameters of the target. Any such integer base and multiple have unique corresponding natural numbers.",
+      "reviewer": "site-review-jsE8m55-lslN8nfmQAxNjbg8clVHwBOxwXBJwumY_kA",
+      "scope": "The frozen proposition captures the explicit eventual-entry question within Question 3. The broader invitation to describe A_l, an explicit bound on the first stable index, and the illustrative base-two example are outside that assertion. Zhang posed the question. The affirmative resolution is credited to the pinned TrureTuring development described by ZhangQuestion3.md.",
+      "source_statement": "Pengcheng Zhang, The 2-Complexity of Even Positive Integers, Integers 24 (2024), article A109, Section 4, Question 3, printed page 10, specifically its question about eventual entry into A_l. Section 1, printed page 2, defines l-complexity. The paper gives DOI 10.5281/zenodo.14340011. ZhangQuestion3.md also identifies arXiv:2411.19364v1."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its expression type, semantics, complexity and stable set locally. Natural infimum attainment applies to the nonempty attainable set. For the prior proof, UpstreamStability.lean uses the shared Expr type, an injective cast to ZMod 0, and Mathlib’s antitone chain condition. Those are features of the upstream proof. The review is a static correspondence check.",
+    "domains": "The base, input, expression values, leaf counts and both exponents are natural numbers. The base and positive-multiple guards give the same arithmetic domains as the paper. A_l is a set of natural numbers filtered by positivity, divisibility and the growth equality.",
+    "nonvacuity": "For each allowed base, its one-leaf expression evaluates to the base. Every admissible input has a positive quotient by the base and is represented by a sum with that many leaves. At every natural exponent multiplication by a base power preserves positivity and divisibility, so every complexity call in the proposition is a minimum of a nonempty set of natural counts.",
+    "preparer": "site-publication-4c195890a8ac554181471ef59dece25dc115b81b",
+    "reviewer": "site-review-jsE8m55-lslN8nfmQAxNjbg8clVHwBOxwXBJwumY_kA",
+    "source_sha256": "4ec2931a87bd145eacce0efe1b786fa331ada9e93d9f73ec05e24e317d5e0183",
+    "target_digest": "dd88591be1ba940897a4277bde5b274aa7785acb5a191f7c3fdbc047688bcc96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pengcheng Zhang"
+    ],
+    "locator": "Section 4, Further Questions, page 10, Question 3, the sentence asking whether multiplication by some nonnegative power of the base sends every positive multiple into the stable set.",
+    "path": "README.md",
+    "prior_credit": "Pengcheng Zhang posed the question in 2024. Trureturing later proved eventual entry for every eligible base and starting value in the cited Lean theorem.",
+    "revision": "4c195890a8ac554181471ef59dece25dc115b81b",
+    "sha256": "4ec2931a87bd145eacce0efe1b786fa331ada9e93d9f73ec05e24e317d5e0183"
+  },
+  "source_digest": "4ec2931a87bd145eacce0efe1b786fa331ada9e93d9f73ec05e24e317d5e0183",
+  "sources": {
+    "README.md": {
+      "sha256": "4ec2931a87bd145eacce0efe1b786fa331ada9e93d9f73ec05e24e317d5e0183"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive ZhangStabilityExpr where\n  | x : ZhangStabilityExpr\n  | add : ZhangStabilityExpr → ZhangStabilityExpr → ZhangStabilityExpr\n  | mul : ZhangStabilityExpr → ZhangStabilityExpr → ZhangStabilityExpr\n\ndef zhangStabilityLeaves : ZhangStabilityExpr → ℕ\n  | .x => 1\n  | .add left right => zhangStabilityLeaves left + zhangStabilityLeaves right\n  | .mul left right => zhangStabilityLeaves left + zhangStabilityLeaves right\n\ndef zhangStabilityValue (base : ℕ) : ZhangStabilityExpr → ℕ\n  | .x => base\n  | .add left right => zhangStabilityValue base left + zhangStabilityValue base right\n  | .mul left right => zhangStabilityValue base left * zhangStabilityValue base right\n\nnoncomputable def zhangStabilityComplexity (base n : ℕ) : ℕ :=\n  sInf {k | ∃ e : ZhangStabilityExpr,\n    zhangStabilityLeaves e = k ∧ zhangStabilityValue base e = n}\n\ndef zhangStabilitySet (base : ℕ) : Set ℕ :=\n  {n | 0 < n ∧ base ∣ n ∧ ∀ m : ℕ,\n    zhangStabilityComplexity base (base ^ m * n) = m + zhangStabilityComplexity base n}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (base : ℕ), 1 < base → ∀ (n : ℕ), 0 < n → base ∣ n →\n    ∃ m₀ : ℕ, base ^ m₀ * n ∈ zhangStabilitySet base\n",
+    "state": "preparing",
+    "target_digest": "dd88591be1ba940897a4277bde5b274aa7785acb5a191f7c3fdbc047688bcc96"
+  },
+  "target_id": "proposition"
+}

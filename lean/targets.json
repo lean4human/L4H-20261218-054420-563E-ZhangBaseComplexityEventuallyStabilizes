@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "dd88591be1ba940897a4277bde5b274aa7785acb5a191f7c3fdbc047688bcc96",
-      "source": {
-        "revision": "4c195890a8ac554181471ef59dece25dc115b81b",
-        "path": "README.md",
-        "sha256": "4ec2931a87bd145eacce0efe1b786fa331ada9e93d9f73ec05e24e317d5e0183",
-        "authors": [
-          "Pengcheng Zhang"
-        ],
-        "locator": "Section 4, Further Questions, page 10, Question 3, the sentence asking whether multiplication by some nonnegative power of the base sends every positive multiple into the stable set.",
-        "prior_credit": "Pengcheng Zhang posed the question in 2024. Trureturing later proved eventual entry for every eligible base and starting value in the cited Lean theorem."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\ell>1$ be an integer. For a positive multiple $u$ of $\\ell$, let $\\lVert u\\rVert_\\ell$ be the least number of copies of $\\ell$ needed to express $u$ using only addition, multiplication, and parentheses. Define\n$$\nA_\\ell=\\left\\{u\\in\\ell\\mathbb{Z}_{>0}\\mid\n\\lVert \\ell^m u\\rVert_\\ell=m+\\lVert u\\rVert_\\ell\n\\text{ for every }m\\in\\mathbb{Z}_{\\ge0}\\right\\}.\n$$\n\nDoes every positive multiple $n$ of $\\ell$ admit a nonnegative integer $m_0$ such that $\\ell^{m_0}n\\in A_\\ell$?",
@@ -35,7 +23,43 @@
           "title": "张鹏程问题三中的整数基复杂度最终稳定性",
           "value": "这个形式化命题检验反复乘以基数之后，是否总能到达一个阶段，此后每多乘一次，表示所需的基数个数恰好增加一。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The smallest allowed base is two. For any allowed base the least admissible starting multiple is the base itself. The entry exponent may be zero, and offset zero is the identity equality. Bases zero and one and starting input zero are excluded by the source guards. The paper uses a special convention for the number one elsewhere, outside the positive-multiple domain here.",
+        "correspondence": {
+          "conclusion": "For each admissible l and n, some natural m₀ gives l^m₀ * n ∈ A_l. At this entry point the equality uses the complexity of the entry value and applies to every subsequent natural offset.",
+          "correspondence": "Replacing each local leaf, addition node and multiplication node with the corresponding upstream constructor gives a structural bijection. Induction preserves value and leaf count, so corresponding attainable sets and natural infima agree. The stable-set clauses and universal-universal-existential binder order then agree with upstream A and claim. The pinned file declares result : claim.",
+          "definitions": "The syntax has a base leaf and binary addition and multiplication. The value recursion applies ordinary natural arithmetic and the leaf recursion counts all occurrences. The complexity is the least attainable leaf count. The stable set consists of positive base multiples satisfying the stated growth equality for every natural offset.",
+          "hypotheses": "The integer base l satisfies l > 1. Each starting n is positive and divisible by l. These are exactly the guards on the natural-number parameters of the target. Any such integer base and multiple have unique corresponding natural numbers.",
+          "reviewer": "site-review-jsE8m55-lslN8nfmQAxNjbg8clVHwBOxwXBJwumY_kA",
+          "scope": "The frozen proposition captures the explicit eventual-entry question within Question 3. The broader invitation to describe A_l, an explicit bound on the first stable index, and the illustrative base-two example are outside that assertion. Zhang posed the question. The affirmative resolution is credited to the pinned TrureTuring development described by ZhangQuestion3.md.",
+          "source_statement": "Pengcheng Zhang, The 2-Complexity of Even Positive Integers, Integers 24 (2024), article A109, Section 4, Question 3, printed page 10, specifically its question about eventual entry into A_l. Section 1, printed page 2, defines l-complexity. The paper gives DOI 10.5281/zenodo.14340011. ZhangQuestion3.md also identifies arXiv:2411.19364v1."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its expression type, semantics, complexity and stable set locally. Natural infimum attainment applies to the nonempty attainable set. For the prior proof, UpstreamStability.lean uses the shared Expr type, an injective cast to ZMod 0, and Mathlib’s antitone chain condition. Those are features of the upstream proof. The review is a static correspondence check.",
+        "domains": "The base, input, expression values, leaf counts and both exponents are natural numbers. The base and positive-multiple guards give the same arithmetic domains as the paper. A_l is a set of natural numbers filtered by positivity, divisibility and the growth equality.",
+        "evidence": {
+          "audit_sha256": "5b078cf20fb4f82c2305e934df88c1c059f451946857f35abacdfa5f619f4b25",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ffbd938cf1a22a04dcb3f110c53180e8ff96b885eb450a3bbb2496eb1528def2"
+        },
+        "nonvacuity": "For each allowed base, its one-leaf expression evaluates to the base. Every admissible input has a positive quotient by the base and is represented by a sum with that many leaves. At every natural exponent multiplication by a base power preserves positivity and divisibility, so every complexity call in the proposition is a minimum of a nonempty set of natural counts.",
+        "preparer": "site-publication-4c195890a8ac554181471ef59dece25dc115b81b",
+        "reviewer": "site-review-jsE8m55-lslN8nfmQAxNjbg8clVHwBOxwXBJwumY_kA",
+        "source_sha256": "4ec2931a87bd145eacce0efe1b786fa331ada9e93d9f73ec05e24e317d5e0183",
+        "target_digest": "dd88591be1ba940897a4277bde5b274aa7785acb5a191f7c3fdbc047688bcc96"
+      },
+      "source": {
+        "authors": [
+          "Pengcheng Zhang"
+        ],
+        "locator": "Section 4, Further Questions, page 10, Question 3, the sentence asking whether multiplication by some nonnegative power of the base sends every positive multiple into the stable set.",
+        "path": "README.md",
+        "prior_credit": "Pengcheng Zhang posed the question in 2024. Trureturing later proved eventual entry for every eligible base and starting value in the cited Lean theorem.",
+        "revision": "4c195890a8ac554181471ef59dece25dc115b81b",
+        "sha256": "4ec2931a87bd145eacce0efe1b786fa331ada9e93d9f73ec05e24e317d5e0183"
+      },
+      "state": "ready",
+      "target_digest": "dd88591be1ba940897a4277bde5b274aa7785acb5a191f7c3fdbc047688bcc96"
     }
   }
 }
