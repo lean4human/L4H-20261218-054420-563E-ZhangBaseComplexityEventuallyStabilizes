@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Base two and n equal to the base are admitted. Base zero, base one, zero input and positive nonmultiples are outside the source domain.",
+      "clause": "base-and-positive-multiple",
+      "conclusion": "For every pair admitted by these guards the target requires the existence of a stable translate for that same pair.",
+      "definitions": "For an allowed base, positive natural divisibility is equivalent to n being base times a strictly positive natural quotient. This is the paper’s positive-multiple domain.",
+      "dependencies": "Natural order and divisibility implement the source conditions. Upstream claim uses the same guards with l in place of base.",
+      "hypotheses": "The strict base bound, strict input positivity and divisibility are exactly the domain conditions. The target supplies no conditions on primality, coprimality, size or the quotient beyond positivity.",
+      "nonvacuity": "Taking n equal to the base yields a positive multiple for every allowed base. Every positive quotient yields another input in the domain.",
+      "quantifiers": "The target binds every natural base with 1 < base and then every natural n with 0 < n and base ∣ n. The positive integer inputs of the source embed bijectively into these restricted natural domains.",
+      "scope_and_credit": "The domain is the one used in Zhang’s Question 3, page 10, and agrees with the frozen README definitions and assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single leaf is the smallest expression. Empty expressions and zero-cost constant leaves are absent. The source’s auxiliary convention for one is outside the domain of this claim.",
+      "clause": "expression-grammar-and-evaluation",
+      "conclusion": "Reading a legal expression as a tree and printing a tree with full parentheses preserve both its value and its number of base copies.",
+      "definitions": "The sole leaf x evaluates to the base and costs one. Each add or mul node uses the corresponding arithmetic operation and sums its child costs. Tree structure supplies the grouping written with parentheses.",
+      "dependencies": "The target defines its own inductive syntax and recursions. The pinned upstream natural evaluator has the same three constructor cases on Expr, with costs given by Expr.leaves. The statement echo in ZhangQuestion3.md records that convention.",
+      "hypotheses": "The base is the only allowed atom. The evaluation on source inputs uses ordinary arithmetic with the same base at each leaf, with no extra constants, operators or modular reduction.",
+      "nonvacuity": "A leaf represents base, and adding one leaf to a sum of leaves represents the next positive multiple for the same base.",
+      "quantifiers": "The cost set ranges over all finite expression trees. There is no bound on their size or depth or restriction on the order of the two constructors.",
+      "scope_and_credit": "The expression grammar and cost come from Zhang’s definition on page 2, which is used in the page 10 question and restated in the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Quotient one is realized by x. For admissible n and any t ≥ 0, the new quotient after scaling is base^t * q ≥ 1, including t = 0.",
+      "clause": "attained-minimum",
+      "conclusion": "On the source domain the definition returns the minimum number of copies of the base. The same argument applies at every scaled point, including both values in the stable-set equality.",
+      "definitions": "The infimum is taken in the natural numbers. A nonempty subset of the natural numbers has a least member, so its infimum is the cost of an actual expression.",
+      "dependencies": "The pinned exists_value constructs the sum and complexity_attained uses Nat.sInf_mem. Its mem_A_iff proof preserves attainable costs under the injective cast to ZMod 0. The local natural formulation also has the direct nonemptiness argument.",
+      "hypotheses": "If n is a positive multiple of base > 1, its quotient is some q ≥ 1. A sum of q leaves has value base * q and leaf count q, so the attainable set is nonempty.",
+      "nonvacuity": "The explicit sum provides a witness that the infimum never uses an empty set for any evaluated argument in the target.",
+      "quantifiers": "For each argument the defining set ranges over every natural k witnessed by an expression of exactly that leaf count and exactly the requested value.",
+      "scope_and_credit": "The attained infimum implements Zhang’s least-copy definition. The frozen README states the representability argument, and the pinned TrureTuring development gives the prior formal attainment proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero gives C(u) = C(u). Offset one gives C(base * u) = 1 + C(u), and the universal binder extends the same equality to arbitrarily large offsets.",
+      "clause": "all-later-exponents",
+      "conclusion": "Every offset has exactly the stipulated growth relative to u. At offsets m and m + 1 the two equalities give a rise of exactly one copy per further multiplication.",
+      "definitions": "The set requires 0 < u, base ∣ u, and C(base^m * u) = m + C(u) with the same base complexity C throughout.",
+      "dependencies": "The equality uses natural powers, multiplication, addition and the attained local complexity. Upstream A has the identical predicate with its own equivalent natural complexity.",
+      "hypotheses": "Membership tests the candidate u as a positive multiple. Its scaled values also stay positive and divisible by the base, so all occurrences of C are attained.",
+      "nonvacuity": "For u equal to the base, m + 1 leaves multiplied together attain the value base^(m + 1). The exponential expression bound gives a matching lower bound on the cost for every m.",
+      "quantifiers": "At a candidate u, membership requires the equality for every m : ℕ. The chosen candidate is fixed before m varies. There is no upper bound or finite checking window.",
+      "scope_and_credit": "The predicate is Zhang’s A_l as defined in Question 3 on page 10. It expresses exact growth starting at a fixed candidate, with the reference complexity evaluated at that candidate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness m₀ may be zero when the initial value is already stable. Arbitrarily late entry is admissible and the target imposes no numerical bound on the witness.",
+      "clause": "eventual-entry",
+      "conclusion": "The requested translate lies in the stable set. Equivalently, complexity at index m₀ + r equals r plus complexity at index m₀ for each r ≥ 0.",
+      "definitions": "The candidate given by the witness is base^m₀ * n. An offset r then evaluates base^r * (base^m₀ * n), which is base^(m₀ + r) * n.",
+      "dependencies": "The upstream proof bounds orbit complexity below using the expression value bound and bounds each increment above by one using a least-cost expression extended by a leaf. The resulting nonincreasing natural defect has a constant tail, and the lower bound justifies cancellation to obtain the growth equality.",
+      "hypotheses": "The outer guards are base > 1, positive n and divisibility by the base. All powers of this base are positive, so multiplying n by any of those powers preserves the required positivity and divisibility.",
+      "nonvacuity": "For each allowed base the input n equal to the base admits entry at zero by the exact costs of its powers. In general the membership test remains substantive, as Zhang’s page 10 example illustrates.",
+      "quantifiers": "For each base and each admissible starting n there exists an m₀ that may depend on the pair. The universal offset binder inside membership is evaluated after that single m₀ has been fixed.",
+      "scope_and_credit": "Zhang posed the eventual-entry assertion in Question 3. The pinned D5.S3.Arith.Congruence.ZhangLComplexityEventualStability.result supplies the affirmative proof, as described in ZhangQuestion3.md. This assertion concerns existence of entry, with classification and effective first-index bounds outside its scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ffbd938cf1a22a04dcb3f110c53180e8ff96b885eb450a3bbb2496eb1528def2",
+  "repository": "lean4human/L4H-20261218-054420-563E-ZhangBaseComplexityEventuallyStabilizes",
+  "reviewer_operation": "site-review-jsE8m55-lslN8nfmQAxNjbg8clVHwBOxwXBJwumY_kA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The 563E context records revision 1 in awaiting_review at sourceRevision 4c195890a8ac554181471ef59dece25dc115b81b. The README and target URLs name the same repository and source revision, and the SHA-256 of the local Target.lean bytes equals the context targetDigest. The frozen README identifies Pengcheng Zhang, the journal, volume, year, article, section, question and printed page. Its spelling of Two corresponds to the numeral 2 in the paper title. Section 1 supplies the expression definition and Section 4, Question 3 asks for an entry into A_l for every positive multiple of every base greater than one. The findings cover the full expression grammar and cost, attainment on all evaluated arguments, the base and input guards, every natural offset at a fixed entry point, and the existence of that point for each admissible pair. The general request to describe A_l and the particular example on page 10 are distinct from the requested eventual-entry assertion. The pinned upstream file supplies the affirmative theorem under the same scope, and ZhangQuestion3.md identifies the theorem and distinguishes it from classification and first-index bounds.",
+  "source_digest": "4ec2931a87bd145eacce0efe1b786fa331ada9e93d9f73ec05e24e317d5e0183",
+  "target_id": "proposition"
+}
